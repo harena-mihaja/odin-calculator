@@ -3,6 +3,7 @@ const signBtn = document.querySelectorAll(".btn--sign");
 const display = document.getElementById("display");
 const acBtn = document.getElementById("ac-btn");
 const equalsBtn = document.getElementById("equals-btn");
+const decimalBtn = document.getElementById("decimal-btn");
 
 let number1, number2, sign, result;
 
@@ -85,7 +86,7 @@ signBtn.forEach((btn) => {
       sign = signInput;
     }
     if (!number1) {
-      number1 = parseInt(temp);
+      number1 = parseFloat(temp);
       temp = "";
     }
     if (!sign) {
@@ -106,7 +107,7 @@ signBtn.forEach((btn) => {
 
 const calculateResult = () => {
   if (!temp || !number1) return;
-  number2 = parseInt(temp);
+  number2 = parseFloat(temp);
   result = operate(number1, number2, sign);
   return result;
 };
@@ -119,5 +120,14 @@ equalsBtn.addEventListener("click", () => {
     display.innerText = "Nuh uh";
     return;
   }
-  display.innerText = tempResult % 1 !== 0 ? tempResult.toFixed(5) : tempResult;
+  display.innerText = tempResult;
+});
+
+// Handle decimal
+
+decimalBtn.addEventListener("click", () => {
+  if (!temp.includes(".")) {
+    display.innerText += ".";
+    temp += ".";
+  }
 });
