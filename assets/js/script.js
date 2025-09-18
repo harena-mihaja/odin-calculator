@@ -120,7 +120,7 @@ equalsBtn.addEventListener("click", () => {
     display.innerText = "Nuh uh";
     return;
   }
-  display.innerText = tempResult;
+  display.innerText = parseFloat(tempResult.toFixed(5));
 });
 
 // Handle decimal
