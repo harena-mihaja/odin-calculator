@@ -26,6 +26,7 @@ main {
 }
 
 #display {
+  overflow: auto;
   display: flex;
   justify-content: end;
   align-items: end;

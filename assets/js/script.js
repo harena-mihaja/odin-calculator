@@ -50,7 +50,7 @@ const populateDisplay = (btn) => {
 
 numberBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
-    if (result) {
+    if (result || result === 0) {
       clearDisplay();
     }
     populateDisplay(btn);
@@ -94,7 +94,7 @@ signBtn.forEach((btn) => {
       display.innerText += signInput;
       sign = signInput;
       temp = "";
-      result = undefined;
+      result = null;
     }
   });
 });
@@ -102,9 +102,10 @@ signBtn.forEach((btn) => {
 // Operation
 
 const calculateResult = () => {
-  if (!temp) return;
+  if (!temp || !number1) return;
   number2 = parseInt(temp);
   result = operate(number1, number2, sign);
+  console.log("calculated");
   return result;
 };
 
@@ -112,5 +113,5 @@ equalsBtn.addEventListener("click", () => {
   let tempResult = calculateResult();
   if ((!number1 && number1 !== 0) || (!number2 && number2 !== 0) || !sign)
     return;
-  display.innerText = tempResult;
+  display.innerText = tempResult % 1 !== 0 ? tempResult.toFixed(5) : tempResult;
 });
