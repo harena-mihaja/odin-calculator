@@ -4,7 +4,7 @@ const display = document.getElementById("display");
 const acBtn = document.getElementById("ac-btn");
 const equalsBtn = document.getElementById("equals-btn");
 
-let number1, number2, operator;
+let number1, number2, sign, result;
 
 //Basic functions
 
@@ -24,15 +24,15 @@ const divide = (a, b) => {
   return a / b;
 };
 
-const operate = (number1, number2, operator) => {
-  switch (operator) {
+const operate = (number1, number2, sign) => {
+  switch (sign) {
     case "+":
       return add(number1, number2);
       break;
     case "-":
       return subtract(number1, number2);
       break;
-    case "*":
+    case "x":
       return multiply(number1, number2);
     case "/":
       return divide(number1, number2);
@@ -41,7 +41,7 @@ const operate = (number1, number2, operator) => {
 
 //Populate display
 
-let temp; // Temporary var which stores input
+let temp = ""; // Temporary var which stores input
 
 const populateDisplay = (btn) => {
   display.innerText += btn.innerText;
@@ -50,6 +50,9 @@ const populateDisplay = (btn) => {
 
 numberBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (result) {
+      clearDisplay();
+    }
     populateDisplay(btn);
   });
 });
@@ -58,6 +61,48 @@ numberBtn.forEach((btn) => {
 
 const clearDisplay = () => {
   display.innerText = "";
+  number1 = null;
+  number2 = null;
+  sign = null;
+  result = null;
+  temp = "";
 };
 
 acBtn.addEventListener("click", clearDisplay);
+
+//Handle sign
+
+signBtn.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const signInput = btn.innerText;
+    if (!number1) {
+      number1 = parseInt(temp);
+      temp = "";
+    }
+    if (!sign) {
+      display.innerText += signInput;
+      sign = btn.innerText;
+    }
+    if (result) {
+      number1 = result;
+      display.innerText += signInput;
+      sign = signInput;
+      temp = "";
+      result = undefined;
+    }
+  });
+});
+
+// Operation
+
+const calculateResult = () => {
+  number2 = parseInt(temp);
+  result = operate(number1, number2, sign);
+  return result;
+};
+
+equalsBtn.addEventListener("click", () => {
+  let tempResult = calculateResult();
+  if (!number1 || !number2 || !sign) return;
+  display.innerText = tempResult;
+});
