@@ -21,6 +21,9 @@ const multiply = (a, b) => {
 };
 
 const divide = (a, b) => {
+  if (b === 0) {
+    return;
+  }
   return a / b;
 };
 
@@ -105,7 +108,6 @@ const calculateResult = () => {
   if (!temp || !number1) return;
   number2 = parseInt(temp);
   result = operate(number1, number2, sign);
-  console.log("calculated");
   return result;
 };
 
@@ -113,5 +115,9 @@ equalsBtn.addEventListener("click", () => {
   let tempResult = calculateResult();
   if ((!number1 && number1 !== 0) || (!number2 && number2 !== 0) || !sign)
     return;
+  if (number2 === 0 && sign === "/") {
+    display.innerText = "Nuh uh";
+    return;
+  }
   display.innerText = tempResult % 1 !== 0 ? tempResult.toFixed(5) : tempResult;
 });
