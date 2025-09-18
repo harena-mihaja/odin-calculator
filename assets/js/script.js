@@ -75,6 +75,12 @@ acBtn.addEventListener("click", clearDisplay);
 signBtn.forEach((btn) => {
   btn.addEventListener("click", () => {
     const signInput = btn.innerText;
+    if (number1 && sign) {
+      let tempResult = calculateResult();
+      if (!tempResult) return;
+      display.innerText = tempResult;
+      sign = signInput;
+    }
     if (!number1) {
       number1 = parseInt(temp);
       temp = "";
@@ -96,6 +102,7 @@ signBtn.forEach((btn) => {
 // Operation
 
 const calculateResult = () => {
+  if (!temp) return;
   number2 = parseInt(temp);
   result = operate(number1, number2, sign);
   return result;
@@ -103,6 +110,7 @@ const calculateResult = () => {
 
 equalsBtn.addEventListener("click", () => {
   let tempResult = calculateResult();
-  if (!number1 || !number2 || !sign) return;
+  if ((!number1 && number1 !== 0) || (!number2 && number2 !== 0) || !sign)
+    return;
   display.innerText = tempResult;
 });
