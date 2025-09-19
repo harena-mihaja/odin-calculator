@@ -2,6 +2,7 @@
 :root {
   --space-size: 8px;
   --padding-size: 8px;
+  --font-size: 32px;
 }
 
 * {
@@ -21,24 +22,59 @@ html {
   height: 100%;
 }
 main {
-  width: 50%; /* Or any specific width */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 324px;
   margin: 0 auto;
 }
 
 #display {
+  width: 100%;
+  min-height: 120px;
   overflow: auto;
   display: flex;
   justify-content: end;
   align-items: end;
   padding: var(--padding-size);
-  min-height: 50px;
   color: white;
-  background: gray;
   margin-bottom: var(--space-size);
+  font-size: calc(var(--font-size) * 1.8);
+  font-weight: 600;
 }
 
 #container {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
+  justify-content: center;
+  grid-template-columns: repeat(4, minmax(50px, 75px));
   grid-gap: var(--space-size);
+}
+
+.btn {
+  border: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: var(--font-size);
+  font-weight: 400;
+  &:active {
+    filter: brightness(1.2);
+  }
+}
+
+.btn--number,
+#decimal-btn {
+  background-color: hsl(0, 0%, 15%);
+  color: white;
+}
+
+.btn--sign,
+#equals-btn {
+  background-color: orange;
+  color: white;
+}
+
+.btn--utils {
+  background-color: hsl(0, 0%, 50%);
+  color: white;
 }
