@@ -4,7 +4,7 @@ const display = document.getElementById("display");
 const acBtn = document.getElementById("ac-btn");
 const equalsBtn = document.getElementById("equals-btn");
 const decimalBtn = document.getElementById("decimal-btn");
-
+const backBtn = document.getElementById("back-btn");
 let number1, number2, sign, result;
 
 //Basic functions
@@ -129,5 +129,24 @@ decimalBtn.addEventListener("click", () => {
   if (!temp.includes(".")) {
     display.innerText += ".";
     temp += ".";
+  }
+});
+
+//Handle backspace
+backBtn.addEventListener("click", () => {
+  if (!display.innerText) {
+    return;
+  }
+  display.innerText = display.innerText.slice(0, display.innerText.length - 1);
+  temp = temp.slice(0, temp.length - 1);
+
+  if (!display.innerText.includes(sign)) {
+    sign = null;
+    temp = display.innerText;
+    number1 = null
+  }
+
+  if (!temp && !sign) {
+    number1 = null;
   }
 });
