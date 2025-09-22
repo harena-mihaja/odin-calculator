@@ -143,10 +143,13 @@ backBtn.addEventListener("click", () => {
   if (!display.innerText.includes(sign)) {
     sign = null;
     temp = display.innerText;
-    number1 = null
+    number1 = null;
   }
 
   if (!temp && !sign) {
     number1 = null;
+  }
+  if (result) {
+    clearDisplay();
   }
 });
